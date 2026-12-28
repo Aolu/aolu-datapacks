@@ -3,13 +3,15 @@
   "components": {
     "minecraft:damage_type": "spear",
     "minecraft:piercing_weapon": {
-      "min_reach": 1,
-      "max_reach": 3.5,
-      "hitbox_margin": 0.4,
       "deals_knockback": true,
       "dismounts": false,
       "sound": "minecraft:item.spear.attack",
       "hit_sound": "minecraft:item.spear.hit"
+    },
+    "minecraft:attack_range": {
+      "min_reach": 0,
+      "max_reach": 3.5,
+      "hitbox_margin": 0.25
     },
     "use_effects": {
       "can_sprint": false,
@@ -25,14 +27,14 @@
     "minecraft:attribute_modifiers": [
       {
         "type": "minecraft:attack_damage",
-        "id": "aolu_cno_wpn",
+        "id": "minecraft:base_attack_damage",
         "amount": 3,
         "operation": "add_value",
         "slot": "mainhand"
       },
       {
         "type": "minecraft:attack_speed",
-        "id": "aolu_cno_wpn",
+        "id": "minecraft:base_attack_speed",
         "amount": -2.9,
         "operation": "add_value",
         "slot": "mainhand"

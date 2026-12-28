@@ -17,6 +17,12 @@
         "max_format": 999,
         "formats": [89, 999],
         "directory": "_spear"
+      },
+      {
+        "min_format": 101,
+        "max_format": 999,
+        "formats": [101, 999],
+        "directory": "_262"
       }
     ]
   }

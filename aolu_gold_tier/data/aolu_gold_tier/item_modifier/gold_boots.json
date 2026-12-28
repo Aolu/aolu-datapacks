@@ -1,0 +1,1 @@
+{"function": "minecraft:set_components","components":{"minecraft:attribute_modifiers": [{"type": "minecraft:armor","id": "gt:barm","amount": 2.5,"operation": "add_value","slot": "feet"},{"type": "minecraft:armor_toughness","id": "gt:bart","amount": 1,"operation": "add_value","slot": "feet"}],"minecraft:max_damage": 312}}

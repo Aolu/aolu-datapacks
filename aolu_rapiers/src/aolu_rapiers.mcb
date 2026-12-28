@@ -1,0 +1,1111 @@
+function on_load minecraft:load{
+	# you can use MC-Build without its internal scoreboard but this will limit the available features
+	scoreboard objectives add mcb.internal dummy
+
+    scoreboard objectives add aolu_rp.thrust_charges dummy
+    scoreboard objectives add aolu_rp.kinetic_damage dummy
+    scoreboard objectives add aolu_rp.thrust_timer minecraft.custom:minecraft.time_since_death
+    scoreboard objectives add aolu_rp.thrust_duration minecraft.custom:minecraft.time_since_death
+    scoreboard objectives add aolu_rp.stab_bonus minecraft.custom:minecraft.time_since_death
+
+	tellraw @a [{"color":"#dfecf4","text":"["},{"color":"white","text":"Rapiers"},{"color":"#dfecf4","text":"]"},{"color":"white","text":": "},{"color":"white","text":"Loaded!"}]
+
+}
+
+function on_tick minecraft:tick {
+    execute as @a at @s run function aolu_rapiers:player_tick
+}
+
+function player_tick {
+    tag @s remove aolu_rp.thrust_mode
+	# not dashing
+    execute if score @s aolu_rp.thrust_duration matches 13.. run {
+		attribute @s minecraft:movement_speed modifier remove aolu_rp:thrust
+        attribute @s minecraft:knockback_resistance modifier remove aolu_rp:thrust
+        tag @s[tag=aolu_rp.dashing] remove aolu_rp.dashing
+    } else run {
+		# dashing
+		
+		item modify entity @s weapon.mainhand aolu_rapiers:remove_block
+		
+        tag @s add aolu_rp.dashing
+        particle minecraft:small_gust ~ ~1 ~ .1 .4 .1 0 3 force
+    }
+    execute if score @s aolu_rp.thrust_timer matches 100.. if score @s aolu_rp.thrust_charges matches 1.. run {
+        scoreboard players remove @s aolu_rp.thrust_charges 1
+    }
+
+	# power thrust
+	execute if score @s aolu_rp.stab_bonus matches ..15 run {
+		tag @s[tag=!arp_power_thrust] add arp_power_thrust
+	} else run {
+		tag @s[tag=arp_power_thrust] remove arp_power_thrust
+	}
+
+    # holding a rapier
+    execute if predicate aolu_rapiers:is_rapier run function aolu_rapiers:holding_rapier
+	# remove stab stats
+    execute if entity @s[tag=!aolu_rp.thrust_mode,tag=!aolu_rp.dashing] run {
+        attribute @s minecraft:attack_speed modifier remove aolu_rp:stats_2
+        attribute @s minecraft:attack_damage modifier remove aolu_rp:stats_2
+        attribute @s minecraft:entity_interaction_range modifier remove aolu_rp:stats_2
+		attribute @s minecraft:attack_knockback modifier remove aolu_rp:stats_2
+    }
+
+	execute if predicate aolu_rapiers:offhand_is_rapier run {
+		item modify entity @s weapon.offhand aolu_rapiers:remove_enchant
+	}
+
+}
+
+function holding_rapier {
+    execute if predicate aolu_common_resources:pressing_crouch run tag @s add aolu_rp.thrust_mode
+    execute if predicate aolu_common_resources:pressing_sprint run tag @s add aolu_rp.thrust_mode
+    
+    # check rapier type and apply its stats
+    execute if predicate aolu_rapiers:wooden_rapier run item modify entity @s weapon.mainhand aolu_rapiers:wooden_stats
+    execute if predicate aolu_rapiers:golden_rapier run item modify entity @s weapon.mainhand aolu_rapiers:wooden_stats
+    execute if predicate aolu_rapiers:stone_rapier run item modify entity @s weapon.mainhand aolu_rapiers:stone_stats
+    execute if predicate aolu_rapiers:copper_rapier run item modify entity @s weapon.mainhand aolu_rapiers:stone_stats
+    execute if predicate aolu_rapiers:iron_rapier run item modify entity @s weapon.mainhand aolu_rapiers:iron_stats
+    execute if predicate aolu_rapiers:diamond_rapier run item modify entity @s weapon.mainhand aolu_rapiers:diamond_stats
+    execute if predicate aolu_rapiers:netherite_rapier run item modify entity @s weapon.mainhand aolu_rapiers:netherite_stats
+    
+    execute if score @s aolu_rp.thrust_charges matches 1.. run {
+
+		
+
+		execute if score @s aolu_rp.thrust_charges matches 1 run item modify entity @s weapon.mainhand aolu_rapiers:add_enchant_1
+		execute if score @s aolu_rp.thrust_charges matches 2 run item modify entity @s weapon.mainhand aolu_rapiers:add_enchant_2
+		execute if score @s aolu_rp.thrust_charges matches 3 run item modify entity @s weapon.mainhand aolu_rapiers:add_enchant_3
+		execute if score @s aolu_rp.thrust_charges matches 4 run item modify entity @s weapon.mainhand aolu_rapiers:add_enchant_4
+		execute if score @s aolu_rp.thrust_charges matches 5 run item modify entity @s weapon.mainhand aolu_rapiers:add_enchant_5
+        
+    } else if entity @s[tag=!aolu_rp.dashing] run {
+        item modify entity @s weapon.mainhand aolu_rapiers:remove_kinetic
+        item modify entity @s weapon.mainhand aolu_rapiers:remove_enchant
+		item modify entity @s weapon.mainhand aolu_rapiers:add_block
+    }
+
+    execute if entity @s[tag=aolu_rp.thrust_mode,tag=!aolu_rp.dashing] run {
+        # stab mode
+		tag @s[tag=!arp_thrust_mode] add arp_thrust_mode
+        item modify entity @s weapon.mainhand aolu_rapiers:thrust_mode
+		
+		attribute @s minecraft:attack_knockback modifier remove aolu_rp:stats_2
+		attribute @s minecraft:attack_damage modifier remove aolu_rp:stats_2
+        execute if entity @s[tag=arp_power_thrust] run {
+			attribute @s minecraft:attack_knockback modifier add aolu_rp:stats_2 0.4 add_value
+			attribute @s minecraft:attack_damage modifier add aolu_rp:stats_2 2 add_value
+		}
+        execute if entity @s[tag=!arp_power_thrust] run attribute @s minecraft:attack_speed modifier add aolu_rp:stats_2 -.65 add_multiplied_total
+        attribute @s minecraft:attack_damage modifier add aolu_rp:stats_2 1 add_value
+        attribute @s minecraft:entity_interaction_range modifier add aolu_rp:stats_2 0.65 add_value
+		execute store result storage aolu_rp range float 0.001 run attribute @s minecraft:entity_interaction_range get 1000
+		function aolu_rapiers:attack_range_macro with storage aolu_rp
+    } else run {
+		tag @s[tag=arp_thrust_mode] remove arp_thrust_mode
+	}
+    execute if entity @s[tag=!aolu_rp.dashing] unless predicate aolu_common_resources:pressing_crouch unless predicate aolu_common_resources:pressing_sprint run item modify entity @s weapon.mainhand aolu_rapiers:swing_mode
+    function aolu_rapiers:charges_title
+}
+
+function attack_range_macro {
+	$item modify entity @s weapon.mainhand {"function": "minecraft:set_components","components": {"minecraft:attack_range": {"min_reach": 0,"max_reach": $(range),"hitbox_margin": 0.05}}}
+}
+
+function get_kinetic_damage {
+	scoreboard players set @s aolu_rp.kinetic_damage 0
+	execute store result score #kinetic_damage aolu_rp.kinetic_damage run attribute @s minecraft:attack_damage get 300
+	scoreboard players operation @s aolu_rp.kinetic_damage += #kinetic_damage aolu_rp.kinetic_damage
+	execute store result score #kinetic_damage aolu_rp.kinetic_damage run attribute @s minecraft:movement_speed get 800
+	scoreboard players operation @s aolu_rp.kinetic_damage *= #kinetic_damage aolu_rp.kinetic_damage
+	execute store result storage aolu:rp kinetic_damage float 0.000001 run scoreboard players get @s aolu_rp.kinetic_damage
+	function aolu_rapiers:set_kinetic_damage with storage aolu:rp
+}
+
+function set_kinetic_damage {
+	$item modify entity @s weapon.mainhand {"function": "minecraft:set_components","components": {"minecraft:kinetic_weapon": {"damage_conditions": {"max_duration_ticks": 40,"min_speed": 2,"min_relative_speed": 2},"damage_multiplier": $(kinetic_damage),"sound": "minecraft:item.trident.throw","hit_sound": "minecraft:item.trident.hit","contact_cooldown_ticks": 10},"minecraft:use_effects": {"can_sprint": true,"speed_multiplier": 1,"interact_vibrations": true}}}
+}
+
+function add_charges {
+	execute if entity @s[tag=!arp_thrust_mode] run {
+		scoreboard players set @s aolu_rp.stab_bonus 0
+	} else run {
+		execute if entity @s[tag=arp_power_thrust] run {
+			playsound minecraft:item.trident.throw master @a ~ ~ ~ 1 1
+			playsound minecraft:item.trident.throw master @a ~ ~ ~ 1 1
+		}
+		scoreboard players set @s aolu_rp.stab_bonus 999
+	}
+    scoreboard players set @s aolu_rp.thrust_timer 0
+    scoreboard players add @s aolu_rp.thrust_charges 0
+    execute if score @s[tag=!aolu_rp.dashing] aolu_rp.thrust_charges matches ..4 run {
+        scoreboard players add @s aolu_rp.thrust_charges 1
+		execute if score @s aolu_rp.thrust_charges matches 1 run {
+			playsound minecraft:entity.breeze.land master @a ~ ~ ~ 1 1
+			playsound minecraft:entity.breeze.land master @a ~ ~ ~ 1 1
+		}
+		execute if score @s aolu_rp.thrust_charges matches 2 run {
+			playsound minecraft:entity.breeze.land master @a ~ ~ ~ 1 1.3
+			playsound minecraft:entity.breeze.land master @a ~ ~ ~ 1 1.3
+			playsound minecraft:entity.breeze.land master @a ~ ~ ~ 1 1.3
+			playsound minecraft:entity.breeze.land master @a ~ ~ ~ 1 1.3
+		}
+		execute if score @s aolu_rp.thrust_charges matches 3 run {
+			playsound minecraft:entity.breeze.land master @a ~ ~ ~ 1 1.6
+			playsound minecraft:entity.breeze.land master @a ~ ~ ~ 1 1.6
+			playsound minecraft:entity.breeze.land master @a ~ ~ ~ 1 1.6
+			playsound minecraft:entity.breeze.land master @a ~ ~ ~ 1 1.6
+		}
+		execute if score @s aolu_rp.thrust_charges matches 4 run {
+			playsound minecraft:entity.breeze.land master @a ~ ~ ~ 1 1.9
+			playsound minecraft:entity.breeze.land master @a ~ ~ ~ 1 1.9
+			playsound minecraft:entity.breeze.land master @a ~ ~ ~ 1 1.9
+			playsound minecraft:entity.breeze.land master @a ~ ~ ~ 1 1.9
+		}
+        execute if score @s aolu_rp.thrust_charges matches 6.. run scoreboard players set @s aolu_rp.thrust_charges 5
+        
+        execute if score @s aolu_rp.thrust_charges matches 5 run {
+            playsound minecraft:entity.breeze.hurt master @a ~ ~ ~ 1 2
+            playsound minecraft:entity.breeze.charge master @a ~ ~ ~ 1 1
+            playsound minecraft:entity.breeze.hurt master @a ~ ~ ~ 1 2
+            playsound minecraft:entity.breeze.charge master @a ~ ~ ~ 1 1
+        }
+    }
+    advancement revoke @s only aolu_rapiers:dealt_damage_with_rapier
+}
+
+function consume_charges {
+    advancement revoke @s only aolu_rapiers:use_rapier
+    execute if score @s[tag=!aolu_rp.dashing] aolu_rp.thrust_charges matches 1.. run {
+        # store speed from charges
+        execute store result storage aolu:rp thrust_speed float 0.3 run scoreboard players get @s aolu_rp.thrust_charges
+        execute store result storage aolu:rp resistance int 0.9 run scoreboard players get @s aolu_rp.thrust_charges
+        function apply_thrust_speed with storage aolu:rp
+        item modify entity @s weapon.mainhand aolu_rapiers:dash_mode
+		tp @s ~ ~.3 ~
+		effect give @s minecraft:slow_falling 1 1
+		effect give @s minecraft:wind_charged 1 1
+        execute if score @s aolu_rp.thrust_charges matches 5.. run {
+			# bonuses at max stacks
+			attribute @s minecraft:movement_speed modifier add aolu_rp:thrust 0.4 add_multiplied_total
+			effect give @s minecraft:regeneration 4 1
+			item modify entity @s weapon.mainhand aolu_rapiers:true_damage
+        }
+        function aolu_rapiers:get_kinetic_damage
+        scoreboard players set @s aolu_rp.thrust_charges 0
+        scoreboard players set @s aolu_rp.thrust_duration 0
+    }
+    
+    
+}
+
+function apply_thrust_speed {
+    $playsound minecraft:entity.wind_charge.wind_burst master @a ~ ~ ~ 1 $(thrust_speed)
+    $playsound minecraft:entity.breeze.jump master @a ~ ~ ~ 1 $(thrust_speed)
+    $playsound minecraft:entity.wind_charge.wind_burst master @a ~ ~ ~ 1 $(thrust_speed)
+    $playsound minecraft:entity.breeze.jump master @a ~ ~ ~ 1 $(thrust_speed)
+
+    attribute @s minecraft:knockback_resistance modifier add aolu_rp:thrust 1 add_value
+	
+    $effect give @s minecraft:resistance 1 $(resistance)
+    particle minecraft:gust_emitter_small
+}
+
+function charges_title {
+    execute if score @s aolu_rp.thrust_charges matches 1.. run tag @s add aolu_cno_charges_title
+
+    execute if score @s[tag=aolu_cno_charges_title] aolu_rp.thrust_charges matches 0 run title @s actionbar [{"bold":true,"color":"dark_green","text":"["},{"color":"green","text":""},{"color":"dark_gray","text":">>>>X<<<<"},{"color":"dark_green","text":"]"}]
+
+    execute if score @s aolu_rp.thrust_charges matches 1 run title @s actionbar [{"bold":true,"color":"dark_green","text":"["},{"color":"dark_gray","text":">>>>"},{"color":"green","text":"X"},{"color":"dark_gray","text":"<<<<"},{"color":"dark_green","text":"]"}]
+    execute if score @s aolu_rp.thrust_charges matches 2 run title @s actionbar [{"bold":true,"color":"dark_green","text":"["},{"color":"dark_gray","text":">>>"},{"color":"green","text":">X<"},{"color":"dark_gray","text":"<<<"},{"color":"dark_green","text":"]"}]
+    execute if score @s aolu_rp.thrust_charges matches 3 run title @s actionbar [{"bold":true,"color":"dark_green","text":"["},{"color":"dark_gray","text":">>"},{"color":"green","text":">>X<<"},{"color":"dark_gray","text":"<<"},{"color":"dark_green","text":"]"}]
+    execute if score @s aolu_rp.thrust_charges matches 4 run title @s actionbar [{"bold":true,"color":"dark_green","text":"["},{"color":"dark_gray","text":">"},{"color":"green","text":">>>X<<<"},{"color":"dark_gray","text":"<"},{"color":"dark_green","text":"]"}]
+    execute if score @s aolu_rp.thrust_charges matches 5 run title @s actionbar [{"strikethrough":true,"bold":true,"color":"aqua","text":"[ "},{"text":">>>>"},{"text":" X "},{"text":"<<<<"},{"text":" ]"}]
+
+    execute if score @s aolu_rp.thrust_charges matches 0 run tag @s remove aolu_cno_charges_title
+}
+
+recipe wooden_rapier {
+	"type": "minecraft:crafting_shaped",
+	"category": "equipment",
+	"pattern": [
+		"  i",
+		" i ",
+		"s  "
+	],
+	"key": {
+		"s": "minecraft:stick",
+		"i": "#minecraft:planks"
+	},
+	"result": {
+		"id": "minecraft:wooden_sword",
+		"components": {
+			"minecraft:custom_data": {
+				"rapier": true
+			},
+			"minecraft:item_name": "Wooden Rapier",
+			"minecraft:item_model": "aolu_rapiers:wooden_rapier"
+		}
+	}
+}
+
+recipe stone_rapier {
+"type": "minecraft:crafting_shaped",
+"category": "equipment",
+"pattern": [
+	"  i",
+	" i ",
+	"s  "
+],
+"key": {
+	"s": "minecraft:stick",
+	"i": "#minecraft:stone_tool_materials"
+},
+"result": {
+	"id": "minecraft:stone_sword",
+	"components": {
+	"minecraft:custom_data": {
+		"rapier": true
+	},
+	"minecraft:item_name": "Stone Rapier",
+	"minecraft:item_model": "aolu_rapiers:stone_rapier"
+	}
+}
+}
+
+recipe copper_rapier {
+"type": "minecraft:crafting_shaped",
+"category": "equipment",
+"pattern": [
+	"  i",
+	" i ",
+	"s  "
+],
+"key": {
+	"s": "minecraft:stick",
+	"i": "copper_ingot"
+},
+"result": {
+	"id": "minecraft:copper_sword",
+	"components": {
+	"minecraft:custom_data": {
+		"rapier": true
+	},
+	"minecraft:item_name": "Copper Rapier",
+	"minecraft:item_model": "aolu_rapiers:copper_rapier"
+	}
+}
+}
+
+recipe iron_rapier {
+"type": "minecraft:crafting_shaped",
+"category": "equipment",
+"pattern": [
+	"  i",
+	" i ",
+	"s  "
+],
+"key": {
+	"s": "minecraft:stick",
+	"i": "iron_ingot"
+},
+"result": {
+	"id": "minecraft:iron_sword",
+	"components": {
+	"minecraft:custom_data": {
+		"rapier": true
+	},
+	"minecraft:item_name": "Iron Rapier",
+	"minecraft:item_model": "aolu_rapiers:iron_rapier"
+	}
+}
+}
+
+recipe golden_rapier {
+"type": "minecraft:crafting_shaped",
+"category": "equipment",
+"pattern": [
+	"  i",
+	" i ",
+	"s  "
+],
+"key": {
+	"s": "minecraft:stick",
+	"i": "gold_ingot"
+},
+"result": {
+	"id": "minecraft:golden_sword",
+	"components": {
+	"minecraft:custom_data": {
+		"rapier": true
+	},
+	"minecraft:item_name": "Golden Rapier",
+	"minecraft:item_model": "aolu_rapiers:golden_rapier"
+	}
+}
+}
+
+recipe diamond_rapier {
+"type": "minecraft:crafting_shaped",
+"category": "equipment",
+"pattern": [
+	"  i",
+	" i ",
+	"s  "
+],
+"key": {
+	"s": "minecraft:stick",
+	"i": "diamond"
+},
+"result": {
+	"id": "minecraft:diamond_sword",
+	"components": {
+	"minecraft:custom_data": {
+		"rapier": true
+	},
+	"minecraft:item_name": "Diamond Rapier",
+	"minecraft:item_model": "aolu_rapiers:diamond_rapier"
+	}
+}
+}
+
+predicate is_rapier {
+"condition": "minecraft:entity_properties",
+"entity": "this",
+"predicate": {
+	"type": "minecraft:player",
+	"equipment": {
+	"mainhand": {
+		"items": "#minecraft:swords",
+		"components": {
+		"minecraft:custom_data": {
+			"rapier": true
+		}
+		}
+	}
+	}
+}
+}
+
+predicate offhand_is_rapier {
+"condition": "minecraft:entity_properties",
+"entity": "this",
+"predicate": {
+	"type": "minecraft:player",
+	"equipment": {
+	"offhand": {
+		"items": "#minecraft:swords",
+		"components": {
+		"minecraft:custom_data": {
+			"rapier": true
+		}
+		}
+	}
+	}
+}
+}
+
+predicate wooden_rapier {
+"condition": "minecraft:entity_properties",
+"entity": "this",
+"predicate": {
+	"type": "minecraft:player",
+	"equipment": {
+	"mainhand": {
+		"items": "wooden_sword"
+	}
+	}
+}
+}
+
+predicate golden_rapier {
+"condition": "minecraft:entity_properties",
+"entity": "this",
+"predicate": {
+	"type": "minecraft:player",
+	"equipment": {
+	"mainhand": {
+		"items": "golden_sword"
+	}
+	}
+}
+}
+
+predicate stone_rapier {
+"condition": "minecraft:entity_properties",
+"entity": "this",
+"predicate": {
+	"type": "minecraft:player",
+	"equipment": {
+	"mainhand": {
+		"items": "stone_sword"
+	}
+	}
+}
+}
+
+predicate copper_rapier {
+"condition": "minecraft:entity_properties",
+"entity": "this",
+"predicate": {
+	"type": "minecraft:player",
+	"equipment": {
+	"mainhand": {
+		"items": "copper_sword"
+	}
+	}
+}
+}
+
+predicate iron_rapier {
+"condition": "minecraft:entity_properties",
+"entity": "this",
+"predicate": {
+	"type": "minecraft:player",
+	"equipment": {
+	"mainhand": {
+		"items": "iron_sword"
+	}
+	}
+}
+}
+
+predicate diamond_rapier {
+"condition": "minecraft:entity_properties",
+"entity": "this",
+"predicate": {
+	"type": "minecraft:player",
+	"equipment": {
+	"mainhand": {
+		"items": "diamond_sword"
+	}
+	}
+}
+}
+
+predicate netherite_rapier {
+"condition": "minecraft:entity_properties",
+"entity": "this",
+"predicate": {
+	"type": "minecraft:player",
+	"equipment": {
+	"mainhand": {
+		"items": "netherite_sword"
+	}
+	}
+}
+}
+
+item_modifier wooden_stats {
+	"function": "minecraft:set_components",
+	"components": {
+		"minecraft:attribute_modifiers": [
+			{
+				"type": "minecraft:attack_damage",
+				"id": "minecraft:base_attack_damage",
+				"amount": 0,
+				"operation": "add_value",
+				"slot": "mainhand"
+			},
+			{
+				"type": "minecraft:attack_speed",
+				"id": "minecraft:base_attack_speed",
+				"amount": -2,
+				"operation": "add_value",
+				"slot": "mainhand"
+			}
+		]
+	}
+}
+
+item_modifier stone_stats {
+	"function": "minecraft:set_components",
+	"components": {
+		"minecraft:attribute_modifiers": [
+			{
+				"type": "minecraft:attack_damage",
+				"id": "minecraft:base_attack_damage",
+				"amount": 1,
+				"operation": "add_value",
+				"slot": "mainhand"
+			},
+			{
+				"type": "minecraft:attack_speed",
+				"id": "minecraft:base_attack_speed",
+				"amount": -2,
+				"operation": "add_value",
+				"slot": "mainhand"
+			}
+		]
+	}
+}
+
+item_modifier iron_stats {
+	"function": "minecraft:set_components",
+	"components": {
+		"minecraft:attribute_modifiers": [
+			{
+				"type": "minecraft:attack_damage",
+				"id": "minecraft:base_attack_damage",
+				"amount": 2,
+				"operation": "add_value",
+				"slot": "mainhand"
+			},
+			{
+				"type": "minecraft:attack_speed",
+				"id": "minecraft:base_attack_speed",
+				"amount": -2,
+				"operation": "add_value",
+				"slot": "mainhand"
+			}
+		]
+	}
+}
+
+item_modifier diamond_stats {
+	"function": "minecraft:set_components",
+	"components": {
+		"minecraft:attribute_modifiers": [
+			{
+				"type": "minecraft:attack_damage",
+				"id": "minecraft:base_attack_damage",
+				"amount": 3,
+				"operation": "add_value",
+				"slot": "mainhand"
+			},
+			{
+				"type": "minecraft:attack_speed",
+				"id": "minecraft:base_attack_speed",
+				"amount": -2,
+				"operation": "add_value",
+				"slot": "mainhand"
+			}
+		]
+	}
+}
+
+item_modifier netherite_stats {
+	"function": "minecraft:set_components",
+	"components": {
+		"minecraft:attribute_modifiers": [
+			{
+				"type": "minecraft:attack_damage",
+				"id": "minecraft:base_attack_damage",
+				"amount": 4,
+				"operation": "add_value",
+				"slot": "mainhand"
+			},
+			{
+				"type": "minecraft:attack_speed",
+				"id": "minecraft:base_attack_speed",
+				"amount": -2,
+				"operation": "add_value",
+				"slot": "mainhand"
+			}
+		],
+		"minecraft:item_model": "aolu_rapiers:netherite_rapier",
+		"minecraft:item_name" : "Netherite Rapier"
+	}
+}
+
+item_modifier swing_mode {
+	"function": "minecraft:set_components",
+	"components": {
+		"minecraft:swing_animation": {
+			"type": "whack",
+			"duration": 6
+		},
+		"!minecraft:piercing_weapon": {},
+        "minecraft:minimum_attack_charge": 0,
+		"!minecraft:damage_type": {},
+		"!minecraft:attack_range" : {}
+	}
+}
+
+item_modifier thrust_mode {
+	"function": "minecraft:set_components",
+	"components": {
+		"minecraft:swing_animation": {
+			"type": "stab",
+			"duration": 12
+		},
+		"minecraft:piercing_weapon": {
+			"deals_knockback": true,
+			"dismounts": false,
+			"sound": "minecraft:entity.player.attack.sweep",
+			"hit_sound": "minecraft:entity.player.hurt_sweet_berry_bush"
+		},
+		
+		"minecraft:attack_range": {
+			"min_reach": 0,
+			"max_reach": 4.5,
+			"hitbox_margin": 0.1
+		},
+        "minecraft:minimum_attack_charge": 1,
+		"!minecraft:damage_type": {}
+	}
+}
+
+
+item_modifier dash_mode {
+	"function": "minecraft:set_components",
+	"components": {
+		"minecraft:attack_range": {
+			"min_reach": 0,
+			"max_reach": 1,
+			"hitbox_margin": 1
+		}
+	}
+}
+
+item_modifier true_damage {
+	"function": "minecraft:set_components",
+	"components": {
+		"minecraft:damage_type": "minecraft:generic_kill"
+	}
+
+}
+
+item_modifier add_kinetic_wood {
+	"function": "minecraft:set_components",
+	"components": {
+		"minecraft:kinetic_weapon": {
+			"damage_conditions": {
+				"max_duration_ticks": 40,
+				"min_speed": 0,
+				"min_relative_speed": 0
+			},
+			"damage_multiplier": 0.3,
+			"sound": "minecraft:item.trident.throw",
+			"hit_sound": "minecraft:item.trident.hit",
+			"contact_cooldown_ticks": 5
+		},
+		"minecraft:use_effects": {
+			"can_sprint": true,
+			"speed_multiplier": 1,
+			"interact_vibrations": true
+		}
+	}
+}
+
+item_modifier add_kinetic_stone {
+	"function": "minecraft:set_components",
+	"components": {
+		"minecraft:kinetic_weapon": {
+			"damage_conditions": {
+				"max_duration_ticks": 40,
+				"min_speed": 0,
+				"min_relative_speed": 0
+			},
+			"damage_multiplier": 0.325,
+			"sound": "minecraft:item.trident.throw",
+			"hit_sound": "minecraft:item.trident.hit",
+			"contact_cooldown_ticks": 5
+		},
+		"minecraft:use_effects": {
+			"can_sprint": true,
+			"speed_multiplier": 1,
+			"interact_vibrations": true
+		}
+	}
+}
+
+item_modifier add_kinetic_iron {
+	"function": "minecraft:set_components",
+	"components": {
+		"minecraft:kinetic_weapon": {
+			"damage_conditions": {
+				"max_duration_ticks": 40,
+				"min_speed": 0,
+				"min_relative_speed": 0
+			},
+			"damage_multiplier": 0.35,
+			"sound": "minecraft:item.trident.throw",
+			"hit_sound": "minecraft:item.trident.hit",
+			"contact_cooldown_ticks": 5
+		},
+		"minecraft:use_effects": {
+			"can_sprint": true,
+			"speed_multiplier": 1,
+			"interact_vibrations": true
+		}
+	}
+}
+
+item_modifier add_kinetic_diamond {
+	"function": "minecraft:set_components",
+	"components": {
+		"minecraft:kinetic_weapon": {
+			"damage_conditions": {
+				"max_duration_ticks": 40,
+				"min_speed": 0,
+				"min_relative_speed": 0
+			},
+			"damage_multiplier": 0.375,
+			"sound": "minecraft:item.trident.throw",
+			"hit_sound": "minecraft:item.trident.hit",
+			"contact_cooldown_ticks": 5
+		},
+		"minecraft:use_effects": {
+			"can_sprint": true,
+			"speed_multiplier": 1,
+			"interact_vibrations": true
+		}
+	}
+}
+
+item_modifier add_kinetic_netherite {
+	"function": "minecraft:set_components",
+	"components": {
+		"minecraft:kinetic_weapon": {
+			"damage_conditions": {
+				"max_duration_ticks": 40,
+				"min_speed": 0,
+				"min_relative_speed": 0
+			},
+			"damage_multiplier": 0.425,
+			"sound": "minecraft:item.trident.throw",
+			"hit_sound": "minecraft:item.trident.hit",
+			"contact_cooldown_ticks": 5
+		},
+		"minecraft:use_effects": {
+			"can_sprint": true,
+			"speed_multiplier": 1,
+			"interact_vibrations": true
+		}
+	}
+}
+
+item_modifier remove_kinetic {
+	"function": "minecraft:set_components",
+	"components": {
+		"!minecraft:kinetic_weapon": {}
+	}
+}
+
+item_modifier remove_enchant {
+	"function": "minecraft:set_enchantments",
+	"enchantments": {
+		"aolu_rapiers:rapier_thrust": 0
+	}
+}
+
+item_modifier add_enchant_1 {
+	"function": "minecraft:set_enchantments",
+	"enchantments": {
+		"aolu_rapiers:rapier_thrust": 1
+	}
+}
+item_modifier add_enchant_2 {
+	"function": "minecraft:set_enchantments",
+	"enchantments": {
+		"aolu_rapiers:rapier_thrust": 2
+	}
+}
+item_modifier add_enchant_3 {
+	"function": "minecraft:set_enchantments",
+	"enchantments": {
+		"aolu_rapiers:rapier_thrust": 3
+	}
+}
+item_modifier add_enchant_4 {
+	"function": "minecraft:set_enchantments",
+	"enchantments": {
+		"aolu_rapiers:rapier_thrust": 4
+	}
+}
+item_modifier add_enchant_5 {
+	"function": "minecraft:set_enchantments",
+	"enchantments": {
+		"aolu_rapiers:rapier_thrust": 5
+	}
+}
+
+item_modifier add_block {
+	"function": "minecraft:set_components",
+	"components": {
+		"minecraft:blocks_attacks": {
+			"block_delay_seconds": 0,
+			"block_sound": "minecraft:entity.zombie.attack_iron_door",
+			"bypassed_by": "#minecraft:bypasses_shield",
+			"disabled_sound": "minecraft:item.shield.break",
+			"damage_reductions": [
+                {
+                    "type": [
+                        "minecraft:mob_attack",
+                        "minecraft:player_attack",
+                        "minecraft:spear"
+                    ],
+                    "base": 0,
+                    "factor": 0.4,
+                    "horizontal_blocking_angle": 90
+                }
+            ],
+			"item_damage": {
+				"base": 1,
+				"factor": 1,
+				"threshold": 3
+			}
+		},
+		"minecraft:use_effects": {
+			"can_sprint": true,
+			"speed_multiplier": 0.5,
+			"interact_vibrations": true
+		}
+	}
+}
+
+item_modifier remove_block {
+	"function": "minecraft:set_components",
+	"components": {
+		"!minecraft:blocks_attacks": {
+		}
+	}
+}
+
+advancement dealt_damage_with_rapier {
+  "criteria": {
+    "hit": {
+      "trigger": "minecraft:player_hurt_entity",
+      "conditions": {
+        "player": {
+          "equipment": {
+            "mainhand": {
+              "items": "#minecraft:swords",
+              "components": {
+                "minecraft:custom_data": {
+                  "rapier": true
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "aolu_rapiers:add_charges"
+  }
+}
+
+advancement use_rapier {
+  "criteria": {
+    "hit": {
+      "trigger": "minecraft:using_item",
+      "conditions": {
+        "player": {
+          "equipment": {
+            "mainhand": {
+              "items": "#minecraft:swords",
+              "components": {
+                "minecraft:custom_data": {
+                  "rapier": true
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "aolu_rapiers:consume_charges"
+  }
+}
+
+advancement recipe_unlock/wooden_rapier {
+  "criteria": {
+    "req": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "#minecraft:planks"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": ["aolu_rapiers:wooden_rapier"]
+  }
+}
+
+advancement recipe_unlock/stone_rapier {
+  "criteria": {
+    "req": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "#minecraft:stone_tool_materials"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": ["aolu_rapiers:stone_rapier"]
+  }
+}
+
+
+advancement recipe_unlock/copper_rapier {
+  "criteria": {
+    "req": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "copper_ingot"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": ["aolu_rapiers:copper_rapier"]
+  }
+}
+
+advancement recipe_unlock/iron_rapier {
+  "criteria": {
+    "req": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "iron_ingot"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": ["aolu_rapiers:iron_rapier"]
+  }
+}
+
+advancement recipe_unlock/golden_rapier {
+  "criteria": {
+    "req": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "gold_ingot"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": ["aolu_rapiers:golden_rapier"]
+  }
+}
+
+
+advancement recipe_unlock/diamond_rapier {
+  "criteria": {
+    "req": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "diamond"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": ["aolu_rapiers:diamond_rapier"]
+  }
+}
+
+enchantment rapier_thrust {
+	"anvil_cost": 2,
+	"description": "Finesse",
+	"effects": {
+		"minecraft:tick": [
+			{
+				"requirements": {
+					"condition": "minecraft:entity_scores",
+					"entity": "this",
+					"scores": {
+						"aolu_rp.thrust_duration": {
+							"min": 0,
+							"max": 1
+						}
+					}
+				},
+				"effect": {
+					"type": "minecraft:apply_impulse",
+					"direction": [
+						0,
+						0.1,
+						1
+					],
+					"coordinate_scale": [
+						1,
+						1,
+						1
+					],
+					"magnitude": {
+						"type": "minecraft:linear",
+						"base": 0.8,
+						"per_level_above_first": 0.25
+					}
+				}
+			}
+		],
+		"minecraft:attributes": [
+			{
+				"attribute": "minecraft:movement_speed",
+				"id": "aolu_rp:thrust_enchant",
+				"amount": {
+					"type": "minecraft:linear",
+					"base": 0.05,
+					"per_level_above_first": 0.05
+				},
+				"operation": "add_multiplied_total"
+			},
+			{
+				"attribute": "minecraft:attack_damage",
+				"id": "aolu_rp:thrust_enchant",
+				"amount": {
+					"type": "minecraft:linear",
+					"base": 0.2,
+					"per_level_above_first": 0.2
+				},
+				"operation": "add_value"
+			},
+			{
+				"attribute": "minecraft:entity_interaction_range",
+				"id": "aolu_rp:thrust_enchant",
+				"amount": {
+					"type": "minecraft:linear",
+					"base": 0.1,
+					"per_level_above_first": 0.1
+				},
+				"operation": "add_value"
+			}
+		]
+	},
+	"max_cost": {
+		"base": 25,
+		"per_level_above_first": 8
+	},
+	"max_level": 5,
+	"min_cost": {
+		"base": 5,
+		"per_level_above_first": 8
+	},
+	"slots": [
+		"hand"
+	],
+	"supported_items": "#minecraft:enchantable/sharp_weapon",
+	"weight": 5
+}

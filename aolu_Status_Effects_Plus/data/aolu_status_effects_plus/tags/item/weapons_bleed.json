@@ -1,7 +1,7 @@
 {
   "values": [
     "#minecraft:enchantable/trident",
-    "#minecraft:enchantable/sword",
+    "#minecraft:swords",
     "shield"
   ]
 }

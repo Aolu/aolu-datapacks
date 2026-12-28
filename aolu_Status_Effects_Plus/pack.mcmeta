@@ -7,8 +7,13 @@
     "entries": [
       {
         "min_format": 89,
-        "max_format": 999,
+        "max_format": 106,
         "directory": "_spear"
+      },
+      {
+        "min_format": 107,
+        "max_format": 999,
+        "directory": "_262"
       }
     ]
   }

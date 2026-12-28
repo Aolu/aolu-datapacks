@@ -2,5 +2,14 @@
   "pack": {
     "pack_format": 62,
     "description": "New Ranged Weapon!"
+  },
+  "overlays": {
+    "entries": [
+      {
+        "min_format": 107,
+        "max_format": 999,
+        "directory": "_262"
+      }
+    ]
   }
 }

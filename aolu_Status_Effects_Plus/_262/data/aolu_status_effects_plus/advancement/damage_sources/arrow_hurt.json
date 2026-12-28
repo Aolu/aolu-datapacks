@@ -1,0 +1,24 @@
+{
+  "parent": "aolu_status_effects_plus:damage_sources/all",
+  "criteria": {
+    "shot_trident": {
+      "conditions": {
+        "damage": {
+          "blocked": false,
+          "type": {
+            "direct_entity": {
+              "minecraft:entity_type": "#minecraft:arrows"
+            },
+            "tags": [
+              {
+                "expected": true,
+                "id": "minecraft:is_projectile"
+              }
+            ]
+          }
+        }
+      },
+      "trigger": "minecraft:entity_hurt_player"
+    }
+  }
+}

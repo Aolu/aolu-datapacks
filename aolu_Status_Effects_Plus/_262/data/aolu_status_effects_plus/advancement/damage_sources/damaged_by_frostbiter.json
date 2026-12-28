@@ -1,0 +1,16 @@
+{
+  "parent": "aolu_status_effects_plus:damage_sources/all",
+  "criteria": {
+    "bleeder": {
+      "trigger": "minecraft:entity_hurt_player",
+      "conditions": {
+        "damage": {
+          "blocked": false,
+          "source_entity": {
+            "minecraft:entity_type": "#aolu_status_effects_plus:frostbiters"
+          }
+        }
+      }
+    }
+  }
+}

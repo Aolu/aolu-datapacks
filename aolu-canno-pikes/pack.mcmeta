@@ -19,7 +19,7 @@
         "directory": "_spear"
       },
       {
-        "min_format": 101,
+        "min_format": 107,
         "max_format": 999,
         "formats": [101, 999],
         "directory": "_262"

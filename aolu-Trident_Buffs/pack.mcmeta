@@ -11,8 +11,8 @@
         "directory": "_1214"
       },
       {
-        "formats": [101,999],
-        "min_format": 101,
+        "formats": [107,999],
+        "min_format": 107,
         "max_format": 999,
         "directory":"_262"
       }

@@ -1,0 +1,12 @@
+{
+    "entity": "this",
+    "predicate": {
+        "minecraft:entity_type": "minecraft:player",
+        "minecraft:slots": {
+            "inventory.*": {
+                "items": "minecraft:arrow"
+            }
+        }
+    },
+    "type": "minecraft:entity_properties"
+}

@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:set_components",
+  "components": {
+    "minecraft:consumable": { "consume_seconds": 9999, "animation": "block" }
+  }
+}

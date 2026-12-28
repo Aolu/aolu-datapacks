@@ -1,0 +1,16 @@
+{
+  "entity": "this",
+  "predicate": {
+    "minecraft:equipment": {
+      "offhand": {
+        "items": "minecraft:crossbow",
+        "components": {
+          "minecraft:custom_data": {
+            "repeater_crossbow": true
+          }
+        }
+      }
+    }
+  },
+  "type": "minecraft:entity_properties"
+}

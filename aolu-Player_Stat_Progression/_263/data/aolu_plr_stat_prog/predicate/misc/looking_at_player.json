@@ -1,0 +1,14 @@
+{
+  "entity": "this",
+  "predicate": {
+    "minecraft:type_specific/player": {
+      "looking_at": {
+        "minecraft:entity_type": "minecraft:player",
+        "minecraft:flags": {
+          "is_sneaking": true
+        }
+      }
+    }
+  },
+  "type": "minecraft:entity_properties"
+}

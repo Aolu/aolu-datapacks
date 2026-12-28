@@ -1,0 +1,11 @@
+{
+  "entity": "this",
+  "predicate": {
+    "minecraft:equipment": {
+      "mainhand": {
+        "items": "#aolu_full_attacks:weapons"
+      }
+    }
+  },
+  "type": "minecraft:entity_properties"
+}

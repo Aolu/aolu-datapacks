@@ -1,0 +1,13 @@
+{
+  "entity": "this",
+  "predicate": {
+    "minecraft:equipment": {
+      "mainhand": {
+        "predicates": {
+          "minecraft:minimum_attack_charge": {}
+        }
+      }
+    }
+  },
+  "type": "minecraft:entity_properties"
+}

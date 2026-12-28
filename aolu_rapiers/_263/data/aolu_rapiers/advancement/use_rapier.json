@@ -1,0 +1,28 @@
+{
+  "criteria": {
+    "base": {
+      "trigger": "minecraft:using_item",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:equipment": {
+              "mainhand": {
+                "items": "#minecraft:swords",
+                "components": {
+                  "minecraft:custom_data": {
+                    "rapier": true
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "aolu_rapiers:consume_charges"
+  }
+}

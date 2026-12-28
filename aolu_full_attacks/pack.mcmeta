@@ -2,5 +2,14 @@
 	"pack":{
 		"pack_format": 98,
 		"description": "aolu_full_attacks Made with MC-Build!"
-	}
+	},
+  "overlays": {
+    "entries": [
+      {
+        "min_format": 121,
+        "max_format": 999,
+        "directory":"_263"
+      }
+    ]
+  }
 }

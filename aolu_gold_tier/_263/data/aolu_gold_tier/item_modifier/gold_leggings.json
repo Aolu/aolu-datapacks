@@ -1,0 +1,22 @@
+{
+    "type": "minecraft:set_components",
+    "components": {
+        "minecraft:attribute_modifiers": [
+            {
+                "type": "minecraft:armor",
+                "id": "gt:larm",
+                "amount": 5.5,
+                "operation": "add_value",
+                "slot": "legs"
+            },
+            {
+                "type": "minecraft:armor_toughness",
+                "id": "gt:lart",
+                "amount": 1,
+                "operation": "add_value",
+                "slot": "legs"
+            }
+        ],
+        "minecraft:max_damage": 360
+    }
+}

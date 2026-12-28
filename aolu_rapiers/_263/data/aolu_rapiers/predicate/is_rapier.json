@@ -1,0 +1,17 @@
+{
+    "type": "minecraft:entity_properties",
+    "entity": "this",
+    "predicate": {
+        "entity_type": "minecraft:player",
+        "equipment": {
+            "mainhand": {
+                "items": "#minecraft:swords",
+                "components": {
+                    "minecraft:custom_data": {
+                        "rapier": true
+                    }
+                }
+            }
+        }
+    }
+}

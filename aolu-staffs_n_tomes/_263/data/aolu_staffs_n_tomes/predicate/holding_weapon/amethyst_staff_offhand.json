@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:entity_properties",
+  "entity": "this",
+  "predicate": {
+    "equipment": {
+      "offhand": {
+        "items": "minecraft:stone_sword",
+        "components": {
+          "minecraft:custom_data": {
+            "amethyst_staff": true
+          }
+        }
+      }
+    }
+  }
+}

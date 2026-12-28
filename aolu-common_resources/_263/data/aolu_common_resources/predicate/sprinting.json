@@ -1,0 +1,10 @@
+{
+  "entity": "this",
+  "predicate": {
+    "minecraft:entity_type": "minecraft:player",
+    "minecraft:flags": {
+      "is_sprinting": true
+    }
+  },
+  "type": "minecraft:entity_properties"
+}

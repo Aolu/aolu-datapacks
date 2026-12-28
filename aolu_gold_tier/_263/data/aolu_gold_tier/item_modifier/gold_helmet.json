@@ -1,0 +1,22 @@
+{
+    "type": "minecraft:set_components",
+    "components": {
+        "minecraft:attribute_modifiers": [
+            {
+                "type": "minecraft:armor",
+                "id": "gt:harm",
+                "amount": 2.5,
+                "operation": "add_value",
+                "slot": "head"
+            },
+            {
+                "type": "minecraft:armor_toughness",
+                "id": "gt:hart",
+                "amount": 1,
+                "operation": "add_value",
+                "slot": "head"
+            }
+        ],
+        "minecraft:max_damage": 264
+    }
+}

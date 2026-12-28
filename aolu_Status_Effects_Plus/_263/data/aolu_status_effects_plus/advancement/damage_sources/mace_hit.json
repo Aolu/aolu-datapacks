@@ -1,0 +1,24 @@
+{
+  "parent": "aolu_status_effects_plus:damage_sources/all",
+  "criteria": {
+    "base": {
+      "trigger": "minecraft:player_hurt_entity",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:equipment": {
+              "mainhand": {
+                "items": "#minecraft:enchantable/mace"
+              }
+            }
+          }
+        },
+        "damage": {
+          "blocked": false
+        }
+      }
+    }
+  }
+}

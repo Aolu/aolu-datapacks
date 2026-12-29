@@ -1,22 +1,6 @@
 {
   "type": "minecraft:set_components",
   "components": {
-    "minecraft:max_damage": 750,
-    "minecraft:piercing_weapon": {
-      "deals_knockback": true,
-      "dismounts": false,
-      "sound": "minecraft:item.trident.throw",
-      "hit_sound": "minecraft:item.trident.hit"
-    },
-    "minecraft:attack_range": {
-      "min_reach": 0,
-      "max_reach": 3.5,
-      "hitbox_margin": 0.3
-    },
-    "minecraft:attack_animation": {
-      "type": "stab",
-      "duration": 15
-    },
-    "minecraft:minimum_attack_charge": 1
+    "minecraft:max_damage": 750
   }
 }

@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:set_components",
+  "components": {
+    "!minecraft:piercing_weapon": {},
+    "!minecraft:attack_range": {},
+    "!minecraft:attack_animation": {},
+    "minecraft:minimum_attack_charge": 0,
+    "minecraft:attribute_modifiers": [
+      {
+        "type": "minecraft:attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 9,
+        "operation": "add_value",
+        "slot": "mainhand"
+      },
+      {
+        "type": "minecraft:attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -2.9,
+        "operation": "add_value",
+        "slot": "mainhand"
+      }
+    ]
+  }
+}

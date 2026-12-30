@@ -2,7 +2,11 @@
   "type": "minecraft:set_components",
   "components": {
     "!minecraft:piercing_weapon": {},
-    "!minecraft:attack_range": {},
+    "minecraft:attack_range": {
+      "min_reach": 0,
+      "max_reach": 3.5,
+      "hitbox_margin": 0.3
+    },
     "!minecraft:attack_animation": {},
     "minecraft:minimum_attack_charge": 0,
     "minecraft:attribute_modifiers": [

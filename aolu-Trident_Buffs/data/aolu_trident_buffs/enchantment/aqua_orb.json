@@ -1,10 +1,41 @@
 {
   "anvil_cost": 8,
   "description": "Aqua Orb",
-  "exclusive_set": "#aolu_trident_buffs:exclusive_set/aqua_orb",
   "effects": {
+    "minecraft:post_attack": [
+      {
+        "requirements": {
+          "type": "minecraft:entity_properties",
+          "entity": "direct_attacker",
+          "predicate": {
+            "minecraft:entity_type": "minecraft:trident"
+          }
+        },
+        "effect": {
+          "type": "minecraft:run_function",
+          "function": "aolu_trident_buffs:aqua_orb/check_if_trident"
+        },
+        "enchanted": "attacker",
+        "affected": "damaging_entity"
+      },
+      {
+        "effect": {
+          "type": "minecraft:run_function",
+          "function": "aolu_trident_buffs:aqua_orb/check_if_trident"
+        },
+        "enchanted": "attacker",
+        "affected": "attacker"
+      }
+    ],
     "minecraft:hit_block": [
       {
+        "requirements": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "minecraft:trident"
+          }
+        },
         "effect": {
           "type": "minecraft:run_function",
           "function": "aolu_trident_buffs:aqua_orb/check_if_trident"
@@ -21,7 +52,9 @@
     "base": 20,
     "per_level_above_first": 0
   },
-  "slots": ["mainhand"],
+  "slots": [
+    "mainhand"
+  ],
   "supported_items": "#minecraft:enchantable/trident",
   "weight": 2
 }

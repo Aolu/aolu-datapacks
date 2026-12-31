@@ -5,7 +5,8 @@ execute at @a if score @p cr.uuid_sum = @s cr.owner_uuid_sum if score @p aolu_tb
 execute at @a if score @p cr.uuid_sum = @s cr.owner_uuid_sum if score @p aolu_tb_orb_cooldown matches 1.. run return fail
 execute at @a if score @p cr.uuid_sum = @s cr.owner_uuid_sum if score @p aolu_tb_orb_cooldown matches ..0 run scoreboard players set @p aolu_tb_orb_cooldown 100
 
-execute summon breeze run function aolu_trident_buffs:aqua_orb/spawn
+execute if entity @s[type=player] summon breeze run function aolu_trident_buffs:aqua_orb/spawn
+execute if entity @s[type=trident,tag=!aolu_tb_landed] summon breeze run function aolu_trident_buffs:aqua_orb/spawn
 
 #execute positioned ~.1 ~ ~.1 summon breeze run function aolu_trident_buffs:aqua_orb/spawn
 #execute positioned ~-.1 ~ ~.1 summon breeze run function aolu_trident_buffs:aqua_orb/spawn

@@ -7,6 +7,12 @@ execute if score @s aolu_tb_throw_buff matches 1.. run function aolu_trident_buf
 execute if score @s aolu_tb_throw_buff matches 0 if score @s aolu_tb_throw_buff_stacks matches 1.. run function aolu_trident_buffs:trident/remove_throw_buff
 
 # tempest buff
+
+execute if score @s aolu_tb_throw_buff_stacks matches 0 if predicate aolu_trident_buffs:holding_trident_offhand run item modify entity @s weapon.offhand aolu_trident_buffs:remove_enchant
+execute if score @s aolu_tb_throw_buff_stacks matches 1 if predicate aolu_trident_buffs:holding_trident_offhand run item modify entity @s weapon.offhand aolu_trident_buffs:add_enchant_1
+execute if score @s aolu_tb_throw_buff_stacks matches 2 if predicate aolu_trident_buffs:holding_trident_offhand run item modify entity @s weapon.offhand aolu_trident_buffs:add_enchant_2
+execute if score @s aolu_tb_throw_buff_stacks matches 3 if predicate aolu_trident_buffs:holding_trident_offhand run item modify entity @s weapon.offhand aolu_trident_buffs:add_enchant_3
+
 execute if score @s aolu_tb_throw_buff_stacks matches 0 if predicate aolu_trident_buffs:holding_trident run item modify entity @s weapon.mainhand aolu_trident_buffs:remove_enchant
 execute if score @s aolu_tb_throw_buff_stacks matches 1 if predicate aolu_trident_buffs:holding_trident run item modify entity @s weapon.mainhand aolu_trident_buffs:add_enchant_1
 execute if score @s aolu_tb_throw_buff_stacks matches 2 if predicate aolu_trident_buffs:holding_trident run item modify entity @s weapon.mainhand aolu_trident_buffs:add_enchant_2

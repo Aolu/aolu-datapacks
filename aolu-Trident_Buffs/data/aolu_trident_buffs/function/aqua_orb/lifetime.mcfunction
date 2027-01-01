@@ -33,7 +33,6 @@ execute if predicate aolu_trident_buffs:riding anchored eyes if score @s[tag=aol
 execute unless predicate aolu_trident_buffs:riding anchored eyes if score @s[tag=aolu_tb_orb_powered] aolu_tb_turret_lifetime matches 60.. run function aolu_trident_buffs:aqua_orb/expire
 
 execute at @e[distance=..2,type=!player] if score @n cr.owner_uuid_sum = @s cr.uuid_sum run kill @n
-effect give @s[tag=aolu_tb_orb_powered] resistance infinite 2
 
 
 

@@ -1,7 +1,9 @@
 {
 	"pack":{
 		"pack_format": 97,
-		"description": "Adds Rapier weapon type!"
+		"description": "Adds Rapier weapon type!",
+    "min_format": 97,
+    "max_format": 999
 	},
   "overlays": {
     "entries": [

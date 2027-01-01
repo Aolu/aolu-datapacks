@@ -1,6 +1,8 @@
 {
 	"pack":{
 		"pack_format": 97,
-		"description": "aolu_monster_variants Made with MC-Build!"
+		"description": "aolu_monster_variants Made with MC-Build!",
+   		"min_format": 97,
+   		"max_format": 999
 	}
 }

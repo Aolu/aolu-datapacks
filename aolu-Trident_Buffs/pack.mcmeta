@@ -1,8 +1,9 @@
 {
        "pack": {
-           "pack_format": 71,
-           "description": "Improves Tridents in various ways!",
-    "supported_formats": [57, 71]
+        "pack_format": 94,
+        "description": "Improves Tridents in various ways!",
+        "min_format": 94,
+        "max_format": 999
   },
   "overlays": {
     "entries": [

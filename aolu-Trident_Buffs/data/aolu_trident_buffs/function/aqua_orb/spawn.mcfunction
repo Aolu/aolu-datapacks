@@ -8,6 +8,7 @@ scoreboard players operation @s cr.owner_uuid_sum = @n[type=trident,distance=..1
 
 effect give @s invisibility infinite 0 true
 effect give @s resistance 1 5
+effect give @s[type=allay] resistance infinite 10
 effect give @s slowness infinite 10
 effect give @s fire_resistance infinite
 
@@ -29,3 +30,4 @@ data modify entity @s Health set value 4
 data modify entity @s CustomName set value "Aqua Orb"
 data modify entity @s Silent set value 1b
 data merge entity @s {DeathLootTable:"minecraft:empty"}
+item replace entity @s[type=allay] weapon.mainhand with dirt

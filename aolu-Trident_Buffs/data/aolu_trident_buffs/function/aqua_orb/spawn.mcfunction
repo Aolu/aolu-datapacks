@@ -18,10 +18,10 @@ playsound minecraft:block.conduit.activate master @a ~ ~ ~ 1 1.6
 data modify entity @s Motion[1] set value .15
 
 attribute @s scale base set .7
-attribute @s max_health base set 6
+attribute @s max_health base set 4
 attribute @s gravity modifier add lowgrav -.975 add_multiplied_total
 attribute @s minecraft:knockback_resistance base set 1
-data modify entity @s Health set value 6
+data modify entity @s Health set value 4
 data modify entity @s CustomName set value "Aqua Orb"
 data modify entity @s Silent set value 1b
 data merge entity @s {DeathLootTable:"minecraft:empty"}

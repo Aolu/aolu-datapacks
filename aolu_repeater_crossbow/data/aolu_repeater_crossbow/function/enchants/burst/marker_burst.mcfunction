@@ -1,4 +1,5 @@
  
+scoreboard players set @s aolu_rc_magazine 20
 particle explosion
 particle smoke ~ ~ ~ .2 .2 .2 .1 10
 playsound minecraft:entity.zombie.break_wooden_door master @a ~ ~ ~ 1 2

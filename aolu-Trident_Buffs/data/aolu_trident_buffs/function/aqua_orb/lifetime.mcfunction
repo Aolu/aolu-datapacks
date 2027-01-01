@@ -13,9 +13,8 @@ execute if entity @s[tag=aolu_tb_orb_powered] run particle glow ~ ~ ~ .1 .1 .1 0
 #execute unless predicate aolu_trident_buffs:riding on passengers run kill @s
 #execute unless predicate aolu_trident_buffs:riding run kill @s
 
-scoreboard players set @s aolu_tb_turret_firerate 60
+scoreboard players set @s aolu_tb_turret_firerate 30
 scoreboard players set @s[tag=aolu_tb_orb_powered] aolu_tb_turret_firerate 15
-
 
 scoreboard players add @s aolu_tb_turret_lifetime 1
 scoreboard players operation @s aolu_tb_turret_shoot_delay = @s aolu_tb_turret_lifetime
@@ -29,11 +28,14 @@ execute if score @s aolu_tb_turret_shoot_delay matches 0 run function aolu_tride
 
 
 #execute if score @s aolu_tb_turret_lifetime matches 50 run data modify entity @s Motion[1] set value 1
-execute anchored eyes if score @s[tag=!aolu_tb_orb_powered] aolu_tb_turret_lifetime matches 60.. run function aolu_trident_buffs:aqua_orb/expire
-execute anchored eyes if score @s[tag=aolu_tb_orb_powered] aolu_tb_turret_lifetime matches 200.. run function aolu_trident_buffs:aqua_orb/expire
+execute anchored eyes if score @s[tag=!aolu_tb_orb_powered] aolu_tb_turret_lifetime matches 30.. run function aolu_trident_buffs:aqua_orb/expire
+execute if predicate aolu_trident_buffs:riding anchored eyes if score @s[tag=aolu_tb_orb_powered] aolu_tb_turret_lifetime matches 200.. run function aolu_trident_buffs:aqua_orb/expire
+execute unless predicate aolu_trident_buffs:riding anchored eyes if score @s[tag=aolu_tb_orb_powered] aolu_tb_turret_lifetime matches 60.. run function aolu_trident_buffs:aqua_orb/expire
 
 execute at @e[distance=..2,type=!player] if score @n cr.owner_uuid_sum = @s cr.uuid_sum run kill @n
 effect give @s[tag=aolu_tb_orb_powered] resistance infinite 2
+
+
 
 
 #execute unless block ~ ~1 ~ air run data modify entity @s Motion[1] set value -.5

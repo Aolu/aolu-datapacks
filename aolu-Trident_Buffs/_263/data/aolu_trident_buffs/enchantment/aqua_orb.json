@@ -4,21 +4,6 @@
   "effects": {
     "minecraft:post_attack": [
       {
-        "requirements": {
-          "entity": "direct_attacker",
-          "predicate": {
-            "minecraft:entity_type": "minecraft:trident"
-          },
-          "type": "minecraft:entity_properties"
-        },
-        "effect": {
-          "type": "minecraft:run_function",
-          "function": "aolu_trident_buffs:aqua_orb/check_if_trident"
-        },
-        "enchanted": "attacker",
-        "affected": "damaging_entity"
-      },
-      {
         "effect": {
           "type": "minecraft:run_function",
           "function": "aolu_trident_buffs:aqua_orb/check_if_trident"

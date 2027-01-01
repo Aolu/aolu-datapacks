@@ -1,0 +1,4 @@
+particle minecraft:ominous_spawning ~ ~1 ~ .3 .5 .3 .1 2
+execute if score @s aolu_tb_throw_buff_stacks matches 1 run title @s actionbar [{"color":"blue","text":"("},{"color":"aqua","text":"●"},{"color":"dark_gray","text":"●●"},{"color":"blue","text":")"}]
+execute if score @s aolu_tb_throw_buff_stacks matches 2 run title @s actionbar [{"color":"blue","text":"("},{"color":"aqua","text":"●●"},{"color":"dark_gray","text":"●"},{"color":"blue","text":")"}]
+execute if score @s aolu_tb_throw_buff_stacks matches 3 run title @s actionbar [{"color":"blue","text":"("},{"color":"aqua","text":"●●●"},{"color":"dark_gray","text":""},{"color":"blue","text":")"}]

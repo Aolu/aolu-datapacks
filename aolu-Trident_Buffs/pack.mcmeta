@@ -11,6 +11,12 @@
         "directory": "_1214"
       },
       {
+        "formats": [94,999],
+        "min_format": 94,
+        "max_format": 999,
+        "directory":"_12111"
+      },
+      {
         "formats": [107,999],
         "min_format": 107,
         "max_format": 999,

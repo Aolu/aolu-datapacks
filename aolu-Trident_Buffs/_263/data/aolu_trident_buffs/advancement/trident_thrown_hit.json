@@ -6,15 +6,15 @@
         "damage": {
           "blocked": false,
           "type": {
+            "direct_entity": {
+              "entity_type": "minecraft:trident"
+            },
             "tags": [
               {
                 "id": "#minecraft:is_projectile",
                 "expected": true
               }
-            ],
-            "direct_entity": {
-              "entity_type": "minecraft:trident"
-            }
+            ]
           }
         }
       }

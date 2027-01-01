@@ -1,0 +1,37 @@
+{
+  "function": "minecraft:set_components",
+  "components": {
+    "minecraft:piercing_weapon": {
+      "deals_knockback": true,
+      "dismounts": false,
+      "sound": "minecraft:item.trident.throw",
+      "hit_sound": "minecraft:item.trident.hit"
+    },
+    "minecraft:attack_range": {
+      "min_reach": 0,
+      "max_reach": 4,
+      "hitbox_margin": 0.3
+    },
+    "minecraft:swing_animation": {
+      "type": "stab",
+      "duration": 13
+    },
+    "minecraft:minimum_attack_charge": 1,
+    "minecraft:attribute_modifiers": [
+      {
+        "type": "minecraft:attack_damage",
+        "id": "minecraft:base_attack_damage",
+        "amount": 5,
+        "operation": "add_value",
+        "slot": "mainhand"
+      },
+      {
+        "type": "minecraft:attack_speed",
+        "id": "minecraft:base_attack_speed",
+        "amount": -2.5,
+        "operation": "add_value",
+        "slot": "mainhand"
+      }
+    ]
+  }
+}

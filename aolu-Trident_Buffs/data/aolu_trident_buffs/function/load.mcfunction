@@ -8,7 +8,7 @@ scoreboard objectives add aolu_tb_turret_lifetime dummy
 scoreboard objectives add aolu_tb_turret_shoot_delay dummy
 scoreboard objectives add aolu_tb_orb_cooldown dummy
 scoreboard objectives add aolu_tb_throw_buff dummy
-scoreboard objectives add aolu_tb_deal_damage minecraft.custom:minecraft.damage_dealt
+scoreboard objectives add aolu_tb_throw_buff_stacks dummy
 
 scoreboard objectives add aolu_tp_xp1 dummy
 scoreboard objectives add aolu_tp_yp1 dummy

@@ -1,0 +1,6 @@
+{
+    "type": "minecraft:set_enchantments",
+    "enchantments": {
+        "aolu_trident_buffs:tempest": 1
+    }
+}

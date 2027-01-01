@@ -2,6 +2,7 @@
 execute at @a if score @p cr.uuid_sum = @s cr.owner_uuid_sum run tag @p add aolu_tb_orb_owner
 
 execute as @e at @s on attacker if entity @s[type=minecraft:player,tag=aolu_tb_orb_owner] run tag @n add aolu_tb_targ
+execute as @e at @s on target if entity @s[tag=aolu_tb_orb_owner] run tag @n add aolu_tb_targ
 execute as @a[tag=aolu_tb_orb_owner] on attacker run tag @s add aolu_tb_targ
 execute at @e if score @n cr.uuid_sum = @s cr.owner_uuid_sum run tag @n add aolu_tb_ignore
 execute at @e if score @n cr.owner_uuid_sum = @s cr.owner_uuid_sum run tag @n add aolu_tb_ignore

@@ -1,6 +1,11 @@
 {
   "type": "minecraft:set_components",
   "components": {
-    "minecraft:max_damage": 750
+    "minecraft:max_damage": 750,
+    "minecraft:use_effects": {
+      "can_sprint": true,
+      "speed_multiplier": 0.45,
+      "interact_vibrations": true
+    }
   }
 }
